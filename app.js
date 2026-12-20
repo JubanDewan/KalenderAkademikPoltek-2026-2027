@@ -463,12 +463,14 @@ function initApp() {
     tabAgenda: document.getElementById("tab-agenda"),
     semesterFilters: document.getElementById("semester-filters"),
     searchInput: document.getElementById("search-input"),
+    searchResultMeta: document.getElementById("search-result-meta"),
     clearSearchBtn: document.getElementById("clear-search-btn"),
     categoryFilters: document.getElementById("category-filters"),
     resetFiltersBtn: document.getElementById("reset-filters-btn"),
     emptyState: document.getElementById("state-empty"),
     emptyDetail: document.getElementById("empty-detail"),
     emptyResetBtn: document.getElementById("empty-reset-btn"),
+    detailSection: document.getElementById("detail-section"),
     panelCalendar: document.getElementById("panel-calendar"),
     panelAgenda: document.getElementById("panel-agenda"),
     monthTitle: document.getElementById("calendar-month-title"),
@@ -891,25 +893,27 @@ function initApp() {
       dayBtn.appendChild(dotRow);
 
       dayBtn.addEventListener("click", () => {
-        const prevMonthIdx = state.activeMonthIndex;
-        state.selectedDayIso = cell.iso;
-        let monthChanged = false;
-        if (!cell.isCurrentMonth) {
-          const targetIdx = state.data.months.findIndex(
-            (m) => m.year === cell.year && m.month === cell.month
-          );
-          if (targetIdx !== -1 && targetIdx !== prevMonthIdx) {
-            state.activeMonthIndex = targetIdx;
-            monthChanged = true;
+        runWithCalendarAnchor(() => {
+          const prevMonthIdx = state.activeMonthIndex;
+          state.selectedDayIso = cell.iso;
+          let monthChanged = false;
+          if (!cell.isCurrentMonth) {
+            const targetIdx = state.data.months.findIndex(
+              (m) => m.year === cell.year && m.month === cell.month
+            );
+            if (targetIdx !== -1 && targetIdx !== prevMonthIdx) {
+              state.activeMonthIndex = targetIdx;
+              monthChanged = true;
+            }
           }
-        }
-        const reason = monthChanged ? "month" : "day";
-        const dir = monthChanged ? getMonthDirection(prevMonthIdx, state.activeMonthIndex) : 0;
-        renderCalendarView(filteredEvents, { reason, direction: dir });
-        renderYearStrip(filteredEvents);
-        const freshDay = dom.calendarGrid.querySelector(`[data-day-iso="${cell.iso}"]`);
-        if (freshDay) freshDay.focus({ preventScroll: true });
-        announce(`${formatSingleDayFull(cell.iso)}, ${dayEvents.length} agenda.`);
+          const reason = monthChanged ? "month" : "day";
+          const dir = monthChanged ? getMonthDirection(prevMonthIdx, state.activeMonthIndex) : 0;
+          renderCalendarView(filteredEvents, { reason, direction: dir });
+          renderYearStrip(filteredEvents);
+          const freshDay = dom.calendarGrid.querySelector(`[data-day-iso="${cell.iso}"]`);
+          if (freshDay) freshDay.focus({ preventScroll: true });
+          announce(`${formatSingleDayFull(cell.iso)}, ${dayEvents.length} agenda.`);
+        });
       });
 
       cellEl.appendChild(dayBtn);
@@ -1109,10 +1113,18 @@ function initApp() {
     renderYearStrip(filtered);
     renderCategoryFilters();
 
+    const total = state.data.events.length;
+    if (dom.searchResultMeta) {
+      dom.searchResultMeta.textContent = state.query.trim()
+        ? `${filtered.length} dari ${total} agenda cocok`
+        : `${filtered.length} agenda ditampilkan`;
+    }
+
     dom.exportIcsBtn.disabled = filtered.length === 0;
 
     if (filtered.length === 0) {
       dom.emptyState.hidden = false;
+      dom.detailSection.hidden = true;
       dom.panelCalendar.hidden = true;
       dom.panelAgenda.hidden = true;
       dom.emptyDetail.textContent = state.query.trim()
@@ -1133,9 +1145,11 @@ function initApp() {
 
     dom.emptyState.hidden = true;
     const isCal = state.view === "calendar";
+    dom.detailSection.hidden = false;
     dom.panelCalendar.hidden = !isCal;
     dom.panelAgenda.hidden = isCal;
 
+    // Keep detail cards synced even when Daftar agenda tab is active.
     if (isCal) {
       renderCalendarView(filtered, { reason, direction });
       if (reason === "view" || wasEmpty) {
@@ -1149,6 +1163,7 @@ function initApp() {
         );
       }
     } else {
+      renderCalendarView(filtered, { reason: "none", direction: 0 });
       renderAgendaView(filtered);
       if (reason === "view" || reason === "filter" || wasEmpty) {
         staggerItems(dom.agendaGroups, ".agenda-month-group", { distance: 10, duration: 250, step: 34, cap: 6 });
@@ -1212,33 +1227,50 @@ function initApp() {
   dom.resetFiltersBtn.addEventListener("click", resetAllFilters);
   dom.emptyResetBtn.addEventListener("click", resetAllFilters);
 
+  // Anchor calendar toolbar viewport position when cards above it change height.
+  function runWithCalendarAnchor(fn) {
+    const beforeTop = dom.monthTitle.getBoundingClientRect().top;
+    fn();
+    const afterTop = dom.monthTitle.getBoundingClientRect().top;
+    const delta = afterTop - beforeTop;
+    if (Math.abs(delta) > 1) {
+      window.scrollBy(0, delta);
+    }
+  }
+
   dom.prevMonthBtn.addEventListener("click", () => {
     if (state.activeMonthIndex > 0) {
-      state.activeMonthIndex -= 1;
-      const m = state.data.months[state.activeMonthIndex];
-      state.selectedDayIso = formatIso(m.year, m.month, 1);
-      renderAll({ reason: "month", direction: -1 });
-      announce(`Pindah ke ${m.labelFull}.`);
+      runWithCalendarAnchor(() => {
+        state.activeMonthIndex -= 1;
+        const m = state.data.months[state.activeMonthIndex];
+        state.selectedDayIso = formatIso(m.year, m.month, 1);
+        renderAll({ reason: "month", direction: -1 });
+        announce(`Pindah ke ${m.labelFull}.`);
+      });
     }
   });
 
   dom.nextMonthBtn.addEventListener("click", () => {
     if (state.activeMonthIndex < state.data.months.length - 1) {
-      state.activeMonthIndex += 1;
-      const m = state.data.months[state.activeMonthIndex];
-      state.selectedDayIso = formatIso(m.year, m.month, 1);
-      renderAll({ reason: "month", direction: 1 });
-      announce(`Pindah ke ${m.labelFull}.`);
+      runWithCalendarAnchor(() => {
+        state.activeMonthIndex += 1;
+        const m = state.data.months[state.activeMonthIndex];
+        state.selectedDayIso = formatIso(m.year, m.month, 1);
+        renderAll({ reason: "month", direction: 1 });
+        announce(`Pindah ke ${m.labelFull}.`);
+      });
     }
   });
 
   dom.todayBtn.addEventListener("click", () => {
-    const initial = getInitialMonthAndDay(state.data);
-    const dir = getMonthDirection(state.activeMonthIndex, initial.monthIndex);
-    state.activeMonthIndex = initial.monthIndex;
-    state.selectedDayIso = initial.dayIso;
-    renderAll({ reason: dir !== 0 ? "month" : "day", direction: dir });
-    announce(`Kembali ke ${formatSingleDayFull(initial.dayIso)}.`);
+    runWithCalendarAnchor(() => {
+      const initial = getInitialMonthAndDay(state.data);
+      const dir = getMonthDirection(state.activeMonthIndex, initial.monthIndex);
+      state.activeMonthIndex = initial.monthIndex;
+      state.selectedDayIso = initial.dayIso;
+      renderAll({ reason: dir !== 0 ? "month" : "day", direction: dir });
+      announce(`Kembali ke ${formatSingleDayFull(initial.dayIso)}.`);
+    });
   });
 
   window.addEventListener("resize", () => {

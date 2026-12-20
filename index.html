@@ -21,20 +21,6 @@
         <h1 class="site-title" id="page-title">Kalender Akademik 2026/2027</h1>
         <p class="site-subtitle" id="institution-name">Politeknik Negeri Batam</p>
       </div>
-      <div class="header-actions" role="group" aria-label="Tindakan kalender">
-        <button type="button" class="btn btn-secondary" id="export-ics-btn" disabled>
-          <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 2.5v7m0 0L5.25 6.75M8 9.5l2.75-2.75M3 11.5v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Ekspor .ics</span>
-        </button>
-        <button type="button" class="btn btn-secondary" id="print-btn" disabled>
-          <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M4.5 5.5V2.5h7v3M4.5 11H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1.5m-7-2h7v4.5h-7V9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Cetak</span>
-        </button>
-      </div>
     </div>
   </header>
 
@@ -74,6 +60,22 @@
         </p>
       </section>
 
+      <section class="detail-section" id="detail-section" aria-label="Rincian tanggal terpilih dan agenda bulan aktif">
+        <article class="panel-card" aria-labelledby="selected-day-heading">
+          <h2 class="panel-heading" id="selected-day-heading">Tanggal terpilih</h2>
+          <p class="panel-sub" id="selected-day-meta"></p>
+          <div class="event-stack detail-scroll" id="selected-day-list"></div>
+        </article>
+
+        <article class="panel-card" aria-labelledby="month-events-heading">
+          <div class="panel-head-row">
+            <h2 class="panel-heading" id="month-events-heading">Agenda bulan ini</h2>
+            <span class="count-text" id="month-events-count"></span>
+          </div>
+          <div class="event-stack detail-scroll" id="month-events-list"></div>
+        </article>
+      </section>
+
       <section class="year-strip-section" aria-labelledby="year-strip-heading">
         <div class="section-head">
           <h2 id="year-strip-heading" class="section-label">Linimasa 15 bulan (Jul 2026 s.d. Sep 2027)</h2>
@@ -82,7 +84,7 @@
         <div class="year-strip" id="year-strip" role="list" aria-label="Navigasi bulan tahun akademik"></div>
       </section>
 
-      <section class="controls-section" aria-label="Filter dan pencarian agenda">
+      <section class="controls-section" aria-label="Filter tampilan, semester, dan kategori">
         <div class="controls-primary">
           <div class="view-tabs" role="tablist" aria-label="Mode tampilan kalender">
             <span class="seg-indicator" aria-hidden="true"></span>
@@ -95,22 +97,6 @@
             <button type="button" class="seg-btn" data-semester="all" aria-pressed="true">Semua semester</button>
             <button type="button" class="seg-btn" data-semester="1" aria-pressed="false">Ganjil</button>
             <button type="button" class="seg-btn" data-semester="2" aria-pressed="false">Genap</button>
-          </div>
-
-          <div class="search-field">
-            <label for="search-input" class="search-label">Cari agenda</label>
-            <div class="search-input-wrap">
-              <svg class="icon search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/>
-                <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              <input type="search" id="search-input" name="q" autocomplete="off" placeholder="ATS, wisuda, libur, daftar ulang">
-              <button type="button" id="clear-search-btn" class="icon-btn clear-search-btn" aria-label="Hapus kata kunci pencarian" hidden>
-                <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-              </button>
-            </div>
           </div>
         </div>
 
@@ -158,26 +144,49 @@
             <div class="calendar-grid" id="calendar-grid" role="grid" aria-labelledby="calendar-month-title"></div>
           </div>
         </div>
-
-        <aside class="detail-column" aria-label="Rincian tanggal dan agenda bulan aktif">
-          <section class="panel-card" aria-labelledby="selected-day-heading">
-            <h3 class="panel-heading" id="selected-day-heading">Tanggal terpilih</h3>
-            <p class="panel-sub" id="selected-day-meta"></p>
-            <div class="event-stack" id="selected-day-list"></div>
-          </section>
-
-          <section class="panel-card" aria-labelledby="month-events-heading">
-            <div class="panel-head-row">
-              <h3 class="panel-heading" id="month-events-heading">Agenda bulan ini</h3>
-              <span class="count-text" id="month-events-count"></span>
-            </div>
-            <div class="event-stack" id="month-events-list"></div>
-          </section>
-        </aside>
       </section>
 
       <section id="panel-agenda" role="tabpanel" aria-labelledby="tab-agenda" class="workspace-agenda" hidden>
         <div id="agenda-groups" class="agenda-groups"></div>
+      </section>
+
+      <section class="search-section" aria-label="Pencarian agenda">
+        <div class="search-field">
+          <div class="search-head">
+            <label for="search-input" class="search-label">Cari agenda</label>
+            <span class="search-meta" id="search-result-meta"></span>
+          </div>
+          <div class="search-input-wrap">
+            <svg class="icon search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="search-input" name="q" autocomplete="off" placeholder="ATS, wisuda, libur, daftar ulang">
+            <button type="button" id="clear-search-btn" class="icon-btn clear-search-btn" aria-label="Hapus kata kunci pencarian" hidden>
+              <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="m4.5 4.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-actions-section" aria-label="Ekspor dan cetak kalender">
+        <p class="bottom-actions-note">Simpan agenda yang ditampilkan ke kalender pribadi atau cetak jadwal.</p>
+        <div class="bottom-actions" role="group" aria-label="Tindakan kalender">
+          <button type="button" class="btn btn-secondary" id="export-ics-btn" disabled>
+            <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5v7m0 0L5.25 6.75M8 9.5l2.75-2.75M3 11.5v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Ekspor .ics</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="print-btn" disabled>
+            <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 5.5V2.5h7v3M4.5 11H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1.5m-7-2h7v4.5h-7V9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Cetak</span>
+          </button>
+        </div>
       </section>
     </div>
   </main>
@@ -185,7 +194,6 @@
   <footer class="site-footer">
     <div class="shell footer-inner">
       <p id="footer-institution">Politeknik Negeri Batam, Tahun Akademik 2026/2027</p>
-      <p class="footer-source">Sumber data: <code>data.json</code></p>
     </div>
   </footer>
 

@@ -269,13 +269,12 @@ input[type="radio"] {
 }
 
 .header-inner {
-  min-height: var(--header-height);
+  min-height: 68px;
   padding-block: var(--space-4);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  flex-wrap: wrap;
 }
 
 .brand-block {
@@ -298,13 +297,6 @@ input[type="radio"] {
   font-size: 0.9375rem;
   line-height: 1.35;
   color: var(--ink-secondary);
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-wrap: wrap;
 }
 
 /* Shared button & control primitives */
@@ -689,7 +681,7 @@ input[type="radio"] {
 
 .controls-primary {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
   flex-wrap: wrap;
@@ -769,19 +761,40 @@ input[type="radio"] {
   background-color: transparent;
 }
 
+.search-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--card-radius);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-card);
+}
+
 .search-field {
-  flex: 1 1 260px;
-  max-width: 380px;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-2);
   min-width: 0;
 }
 
+.search-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
 .search-label {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.search-meta {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .search-input-wrap {
@@ -932,12 +945,9 @@ input[type="radio"] {
 .cat-5 .cat-square { background-color: var(--cat-5-dot); }
 .cat-6 .cat-square { background-color: var(--cat-6-dot); }
 
-/* Calendar Workspace (Asymmetric 2-column desktop) */
+/* Full-width Calendar Workspace */
 .workspace-calendar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: var(--space-5);
-  align-items: start;
+  display: block;
 }
 
 .calendar-column {
@@ -1144,12 +1154,45 @@ input[type="radio"] {
   color: var(--ink-primary);
 }
 
-/* Detail Column */
-.detail-column {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
+/* Selected Day & Active Month Section (below spotlight) */
+.detail-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: stretch;
   min-width: 0;
+}
+
+.detail-scroll {
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+/* Bottom Export & Print Utility Bar */
+.bottom-actions-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--card-radius);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-card);
+}
+
+.bottom-actions-note {
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+
+.bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
 }
 
 .panel-card {
@@ -1530,15 +1573,6 @@ input[type="radio"] {
   color: var(--ink-muted);
 }
 
-.footer-source code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.8125rem;
-  padding: 2px 6px;
-  border-radius: var(--chip-radius);
-  background-color: var(--bg-raised);
-  color: var(--ink-secondary);
-}
-
 /* Tablet & Small Laptop State (640px to 1039px) */
 @media (max-width: 1039px) {
   .tab-btn,
@@ -1568,22 +1602,12 @@ input[type="radio"] {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
-  .workspace-calendar {
-    grid-template-columns: 1fr;
-  }
-
-  .detail-column {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
-
   .skeleton-grid {
     grid-template-columns: 1fr;
   }
 }
 
-/* Phone State (< 640px): distinct compact reflow, 44px tap targets, zero horizontal overflow */
+/* Phone State (< 640px): portrait-first vertical flow, 44px tap targets, zero horizontal overflow */
 @media (max-width: 639px) {
   .shell {
     padding-inline: var(--space-4);
@@ -1601,14 +1625,6 @@ input[type="radio"] {
     font-size: 1.25rem;
   }
 
-  .header-actions {
-    width: 100%;
-  }
-
-  .header-actions .btn {
-    flex: 1 1 auto;
-  }
-
   .status-spotlight {
     flex-direction: column;
     align-items: flex-start;
@@ -1621,6 +1637,15 @@ input[type="radio"] {
 
   .official-note {
     padding: var(--space-3) var(--space-4);
+  }
+
+  .detail-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .detail-scroll {
+    max-height: 360px;
   }
 
   .year-strip {
@@ -1659,11 +1684,6 @@ input[type="radio"] {
     min-height: 44px;
   }
 
-  .search-field {
-    max-width: none;
-    flex-basis: auto;
-  }
-
   .cat-filter-btn {
     min-height: 44px;
   }
@@ -1700,12 +1720,27 @@ input[type="radio"] {
     display: none;
   }
 
-  .detail-column {
-    grid-template-columns: 1fr;
-  }
-
   .panel-card {
     padding: var(--space-4);
+  }
+
+  .search-section {
+    padding: var(--space-4);
+  }
+
+  .bottom-actions-section {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .bottom-actions {
+    width: 100%;
+  }
+
+  .bottom-actions .btn {
+    flex: 1 1 0;
   }
 
   .agenda-row-btn {
@@ -1790,7 +1825,8 @@ input[type="radio"] {
     --border-subtle: #CBD5E1;
   }
 
-  .header-actions,
+  .bottom-actions-section,
+  .search-section,
   .year-strip-section,
   .controls-section,
   .month-nav,
@@ -1799,8 +1835,13 @@ input[type="radio"] {
     display: none !important;
   }
 
-  .workspace-calendar {
+  .detail-section {
     grid-template-columns: 1fr;
+  }
+
+  .detail-scroll {
+    max-height: none;
+    overflow: visible;
   }
 
   .calendar-column,
