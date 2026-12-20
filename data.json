@@ -1,0 +1,611 @@
+
+{
+  "tahun_akademik": "2026/2027",
+  "institusi": "Politeknik Negeri Batam",
+  "catatan": "Jadwal tentatif, mohon aktif melihat informasi pada laman resmi Polibatam",
+  "kategori_agenda": [
+    {
+      "id_kategori": 1,
+      "nama_kategori": "Administrasi & Registrasi",
+      "warna_label": "#3B82F6"
+    },
+    {
+      "id_kategori": 2,
+      "nama_kategori": "Perkuliahan & Akademik",
+      "warna_label": "#10B981"
+    },
+    {
+      "id_kategori": 3,
+      "nama_kategori": "Ujian & Evaluasi",
+      "warna_label": "#F59E0B"
+    },
+    {
+      "id_kategori": 4,
+      "nama_kategori": "Libur & Hari Nasional",
+      "warna_label": "#EF4444"
+    },
+    {
+      "id_kategori": 5,
+      "nama_kategori": "Admisi & Pendaftaran Mahasiswa",
+      "warna_label": "#8B5CF6"
+    },
+    {
+      "id_kategori": 6,
+      "nama_kategori": "Kegiatan Kemahasiswaan & Wisuda",
+      "warna_label": "#EC4899"
+    }
+  ],
+  "semesters": [
+    {
+      "id_semester": 1,
+      "nama_semester": "Semester Ganjil 2026/2027",
+      "agenda": [
+        {
+          "id_agenda": 1,
+          "id_kategori": 4,
+          "nama_kegiatan": "Libur Genap 2025",
+          "tanggal_mulai": "2026-07-20",
+          "tanggal_selesai": "2026-08-21",
+          "keterangan": "Libur semester genap tahun sebelumnya",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 2,
+          "id_kategori": 1,
+          "nama_kegiatan": "Daftar Ulang Ganjil 2026",
+          "tanggal_mulai": "2026-07-20",
+          "tanggal_selesai": "2026-08-21",
+          "keterangan": "Pelaksanaan daftar ulang semester ganjil",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 3,
+          "id_kategori": 3,
+          "nama_kegiatan": "Publikasi Nilai",
+          "tanggal_mulai": "2026-08-10",
+          "tanggal_selesai": "2026-08-10",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 4,
+          "id_kategori": 3,
+          "nama_kegiatan": "Masa Sanggah",
+          "tanggal_mulai": "2026-08-11",
+          "tanggal_selesai": "2026-08-12",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 5,
+          "id_kategori": 3,
+          "nama_kegiatan": "Kunci Nilai",
+          "tanggal_mulai": "2026-08-14",
+          "tanggal_selesai": "2026-08-14",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 6,
+          "id_kategori": 3,
+          "nama_kegiatan": "Evaluasi Mahasiswa KIP Kuliah",
+          "tanggal_mulai": "2026-08-15",
+          "tanggal_selesai": "2026-08-19",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 7,
+          "id_kategori": 4,
+          "nama_kegiatan": "HUT RI (Hari Kemerdekaan)",
+          "tanggal_mulai": "2026-08-17",
+          "tanggal_selesai": "2026-08-17",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 8,
+          "id_kategori": 6,
+          "nama_kegiatan": "Kegiatan PKKMB",
+          "tanggal_mulai": "2026-08-18",
+          "tanggal_selesai": "2026-08-21",
+          "keterangan": "Pengenalan Kehidupan Kampus bagi Mahasiswa Baru",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 9,
+          "id_kategori": 4,
+          "nama_kegiatan": "Maulid Nabi",
+          "tanggal_mulai": "2026-08-25",
+          "tanggal_selesai": "2026-08-25",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 10,
+          "id_kategori": 2,
+          "nama_kegiatan": "Persiapan Kuliah Perdana",
+          "tanggal_mulai": "2026-08-31",
+          "tanggal_selesai": "2026-09-04",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 11,
+          "id_kategori": 2,
+          "nama_kegiatan": "Batas Akhir Yudisium Genap 2025",
+          "tanggal_mulai": "2026-09-04",
+          "tanggal_selesai": "2026-09-04",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 12,
+          "id_kategori": 1,
+          "nama_kegiatan": "Pelaporan Nilai PDDIKTI",
+          "tanggal_mulai": "2026-09-05",
+          "tanggal_selesai": "2026-09-05",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 13,
+          "id_kategori": 2,
+          "nama_kegiatan": "Kuliah Perdana Ganjil",
+          "tanggal_mulai": "2026-09-07",
+          "tanggal_selesai": "2026-09-07",
+          "keterangan": "Awal perkuliahan semester ganjil",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 14,
+          "id_kategori": 5,
+          "nama_kegiatan": "Penerimaan RPL & PSPPI Genap 2026",
+          "tanggal_mulai": "2026-09-14",
+          "tanggal_selesai": "2026-09-14",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 15,
+          "id_kategori": 2,
+          "nama_kegiatan": "Minggu Pengganti & Perwalian Pra ATS",
+          "tanggal_mulai": "2026-10-26",
+          "tanggal_selesai": "2026-10-30",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 16,
+          "id_kategori": 6,
+          "nama_kegiatan": "Pelaksanaan Wisuda Tahun 2026",
+          "tanggal_mulai": "2026-11-03",
+          "tanggal_selesai": "2026-11-05",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 17,
+          "id_kategori": 3,
+          "nama_kegiatan": "Pelaksanaan ATS (Asesmen Tengah Semester)",
+          "tanggal_mulai": "2026-11-02",
+          "tanggal_selesai": "2026-11-13",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 18,
+          "id_kategori": 2,
+          "nama_kegiatan": "Minggu ke 9-14 Identifikasi Projek PBL",
+          "tanggal_mulai": "2026-11-23",
+          "tanggal_selesai": "2026-11-23",
+          "keterangan": "Mulai identifikasi projek PBL",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 19,
+          "id_kategori": 4,
+          "nama_kegiatan": "Hari Raya Natal",
+          "tanggal_mulai": "2026-12-24",
+          "tanggal_selesai": "2026-12-25",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 20,
+          "id_kategori": 4,
+          "nama_kegiatan": "Tahun Baru Masehi 2027",
+          "tanggal_mulai": "2027-01-01",
+          "tanggal_selesai": "2027-01-01",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 21,
+          "id_kategori": 2,
+          "nama_kegiatan": "Minggu Pengganti, Perwalian & Daftar Ulang",
+          "tanggal_mulai": "2027-01-04",
+          "tanggal_selesai": "2027-01-08",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 22,
+          "id_kategori": 4,
+          "nama_kegiatan": "Isra Mi'raj",
+          "tanggal_mulai": "2027-01-05",
+          "tanggal_selesai": "2027-01-05",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 23,
+          "id_kategori": 3,
+          "nama_kegiatan": "Pelaksanaan AAS (Asesmen Akhir Semester)",
+          "tanggal_mulai": "2027-01-11",
+          "tanggal_selesai": "2027-01-22",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 24,
+          "id_kategori": 1,
+          "nama_kegiatan": "Daftar Ulang Genap 2026",
+          "tanggal_mulai": "2027-01-18",
+          "tanggal_selesai": "2027-02-19",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 25,
+          "id_kategori": 4,
+          "nama_kegiatan": "Libur Ganjil 2026",
+          "tanggal_mulai": "2027-02-01",
+          "tanggal_selesai": "2027-02-28",
+          "keterangan": "Libur antar semester ganjil-genap",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 26,
+          "id_kategori": 5,
+          "nama_kegiatan": "Pendaftaran & Seleksi Jalur Nasional SNPMB",
+          "tanggal_mulai": "2027-02-01",
+          "tanggal_selesai": "2027-04-01",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 27,
+          "id_kategori": 3,
+          "nama_kegiatan": "Publikasi Nilai",
+          "tanggal_mulai": "2027-02-08",
+          "tanggal_selesai": "2027-02-08",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 28,
+          "id_kategori": 3,
+          "nama_kegiatan": "Masa Sanggah",
+          "tanggal_mulai": "2027-02-09",
+          "tanggal_selesai": "2027-02-10",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 29,
+          "id_kategori": 3,
+          "nama_kegiatan": "Kunci Nilai",
+          "tanggal_mulai": "2027-02-12",
+          "tanggal_selesai": "2027-02-12",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 30,
+          "id_kategori": 2,
+          "nama_kegiatan": "Batas Akhir Yudisium Semester Ganjil 2026",
+          "tanggal_mulai": "2027-03-08",
+          "tanggal_selesai": "2027-03-08",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 31,
+          "id_kategori": 1,
+          "nama_kegiatan": "Pelaporan Nilai PDDIKTI (Semester Ganjil)",
+          "tanggal_mulai": "2027-05-06",
+          "tanggal_selesai": "2027-05-06",
+          "keterangan": null,
+          "is_tentatif": false
+        }
+      ]
+    },
+    {
+      "id_semester": 2,
+      "nama_semester": "Semester Genap 2026/2027",
+      "agenda": [
+        {
+          "id_agenda": 32,
+          "id_kategori": 2,
+          "nama_kegiatan": "Persiapan Kuliah Perdana Semester Genap",
+          "tanggal_mulai": "2027-03-05",
+          "tanggal_selesai": "2027-03-05",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 33,
+          "id_kategori": 2,
+          "nama_kegiatan": "Kuliah Perdana Semester Genap",
+          "tanggal_mulai": "2027-03-08",
+          "tanggal_selesai": "2027-03-08",
+          "keterangan": "Awal perkuliahan semester genap",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 34,
+          "id_kategori": 4,
+          "nama_kegiatan": "Hari Raya Nyepi",
+          "tanggal_mulai": "2027-03-06",
+          "tanggal_selesai": "2027-03-06",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 35,
+          "id_kategori": 4,
+          "nama_kegiatan": "Hari Raya Idul Fitri & Cuti Bersama",
+          "tanggal_mulai": "2027-03-09",
+          "tanggal_selesai": "2027-03-15",
+          "keterangan": "Hari Libur Nasional & Cuti Bersama",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 36,
+          "id_kategori": 4,
+          "nama_kegiatan": "Wafat Isa Almasih",
+          "tanggal_mulai": "2027-03-22",
+          "tanggal_selesai": "2027-03-22",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 37,
+          "id_kategori": 4,
+          "nama_kegiatan": "Kebangkitan Isa Almasih",
+          "tanggal_mulai": "2027-03-28",
+          "tanggal_selesai": "2027-03-28",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 38,
+          "id_kategori": 5,
+          "nama_kegiatan": "Pendaftaran & Seleksi Jalur Mandiri",
+          "tanggal_mulai": "2027-04-01",
+          "tanggal_selesai": "2027-07-31",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 39,
+          "id_kategori": 4,
+          "nama_kegiatan": "Hari Buruh Internasional",
+          "tanggal_mulai": "2027-05-01",
+          "tanggal_selesai": "2027-05-01",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 40,
+          "id_kategori": 4,
+          "nama_kegiatan": "Kenaikan Isa Almasih",
+          "tanggal_mulai": "2027-05-06",
+          "tanggal_selesai": "2027-05-06",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 41,
+          "id_kategori": 2,
+          "nama_kegiatan": "Minggu Pengganti & Perwalian Pra ATS",
+          "tanggal_mulai": "2027-05-10",
+          "tanggal_selesai": "2027-05-14",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 42,
+          "id_kategori": 4,
+          "nama_kegiatan": "Hari Raya Idul Adha",
+          "tanggal_mulai": "2027-05-17",
+          "tanggal_selesai": "2027-05-18",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 43,
+          "id_kategori": 3,
+          "nama_kegiatan": "Pelaksanaan ATS (Semester Genap)",
+          "tanggal_mulai": "2027-05-17",
+          "tanggal_selesai": "2027-05-28",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 44,
+          "id_kategori": 4,
+          "nama_kegiatan": "Hari Raya Waisak",
+          "tanggal_mulai": "2027-05-19",
+          "tanggal_selesai": "2027-05-20",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 45,
+          "id_kategori": 4,
+          "nama_kegiatan": "Hari Lahir Pancasila",
+          "tanggal_mulai": "2027-06-01",
+          "tanggal_selesai": "2027-06-01",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 46,
+          "id_kategori": 4,
+          "nama_kegiatan": "Tahun Baru Islam",
+          "tanggal_mulai": "2027-06-06",
+          "tanggal_selesai": "2027-06-06",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 47,
+          "id_kategori": 2,
+          "nama_kegiatan": "Minggu ke 9-14 Identifikasi Projek PBL",
+          "tanggal_mulai": "2027-06-07",
+          "tanggal_selesai": "2027-06-07",
+          "keterangan": "Mulai identifikasi projek PBL semester genap",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 48,
+          "id_kategori": 2,
+          "nama_kegiatan": "Minggu Pengganti, Perwalian Pra AAS & Daftar Ulang",
+          "tanggal_mulai": "2027-07-19",
+          "tanggal_selesai": "2027-07-23",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 49,
+          "id_kategori": 3,
+          "nama_kegiatan": "Pelaksanaan AAS (Semester Genap)",
+          "tanggal_mulai": "2027-07-26",
+          "tanggal_selesai": "2027-08-06",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 50,
+          "id_kategori": 5,
+          "nama_kegiatan": "Batas Akhir Penerimaan Jalur Mandiri",
+          "tanggal_mulai": "2027-07-30",
+          "tanggal_selesai": "2027-07-30",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 51,
+          "id_kategori": 1,
+          "nama_kegiatan": "Daftar Ulang Ganjil 2027",
+          "tanggal_mulai": "2027-08-02",
+          "tanggal_selesai": "2027-09-03",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 52,
+          "id_kategori": 4,
+          "nama_kegiatan": "Maulid Nabi",
+          "tanggal_mulai": "2027-08-15",
+          "tanggal_selesai": "2027-08-15",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 53,
+          "id_kategori": 4,
+          "nama_kegiatan": "HUT Republik Indonesia",
+          "tanggal_mulai": "2027-08-17",
+          "tanggal_selesai": "2027-08-17",
+          "keterangan": "Hari Libur Nasional",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 54,
+          "id_kategori": 3,
+          "nama_kegiatan": "Publikasi Nilai",
+          "tanggal_mulai": "2027-08-23",
+          "tanggal_selesai": "2027-08-23",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 55,
+          "id_kategori": 3,
+          "nama_kegiatan": "Masa Sanggah",
+          "tanggal_mulai": "2027-08-24",
+          "tanggal_selesai": "2027-08-25",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 56,
+          "id_kategori": 3,
+          "nama_kegiatan": "Kunci Nilai",
+          "tanggal_mulai": "2027-08-27",
+          "tanggal_selesai": "2027-08-27",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 57,
+          "id_kategori": 6,
+          "nama_kegiatan": "Kegiatan PKKMB",
+          "tanggal_mulai": "2027-08-30",
+          "tanggal_selesai": "2027-09-03",
+          "keterangan": "Pengenalan Kehidupan Kampus bagi Mahasiswa Baru",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 58,
+          "id_kategori": 2,
+          "nama_kegiatan": "Persiapan Kuliah Perdana",
+          "tanggal_mulai": "2027-09-06",
+          "tanggal_selesai": "2027-09-10",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 59,
+          "id_kategori": 2,
+          "nama_kegiatan": "Batas Akhir Yudisium Semester Genap 2026",
+          "tanggal_mulai": "2027-09-10",
+          "tanggal_selesai": "2027-09-10",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 60,
+          "id_kategori": 1,
+          "nama_kegiatan": "Pelaporan Nilai PDDIKTI",
+          "tanggal_mulai": "2027-09-11",
+          "tanggal_selesai": "2027-09-11",
+          "keterangan": null,
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 61,
+          "id_kategori": 2,
+          "nama_kegiatan": "Kuliah Perdana Semester Ganjil 2027",
+          "tanggal_mulai": "2027-09-13",
+          "tanggal_selesai": "2027-09-13",
+          "keterangan": "Awal perkuliahan TA berikutnya",
+          "is_tentatif": false
+        },
+        {
+          "id_agenda": 62,
+          "id_kategori": 5,
+          "nama_kegiatan": "Penerimaan RPL & PSPPI Semester Genap 2026",
+          "tanggal_mulai": "2027-09-13",
+          "tanggal_selesai": "2027-09-13",
+          "keterangan": null,
+          "is_tentatif": false
+        }
+      ]
+    }
+  ]
+}
+
