@@ -2,7 +2,7 @@
 
 ## Design Read & Direction
 
-- **Design Read:** Reading this as an academic schedule utility (Operate surface) for Politeknik Negeri Batam students, lecturers, and staff, in a Swiss-grid institutional editorial style, dial `ENERGY 1 / RHYTHM 2 / MOTION 1`.
+- **Design Read:** Reading this as an academic schedule utility (Operate surface) for Politeknik Negeri Batam students, lecturers, and staff, in a Swiss-grid institutional editorial style, dial `ENERGY 1 / RHYTHM 2 / MOTION 2`.
 - **Product:** An interactive 15-month academic calendar for Politeknik Negeri Batam 2026/2027 so students, lecturers, and staff can verify exams, registration windows, semester dates, and holidays in seconds.
 - **Character:** Calm, exact, institutional.
 - **World:** Printed academic almanac and wall planner on maritime paper, structured with hairline rules and tabular numerals.
@@ -30,5 +30,5 @@ Theme switching follows the user's operating system setting via `<meta name="col
 - **Layout:** Asymmetric workspace (70% calendar grid, 30% day and month detail panel on desktop; compact tappable calendar above day list on phone; chronological list view option) prevents desktop squeezing on mobile and avoids generic stat-card dashboard templates.
 - **Spacing & Radius:** 4px spacing scale (`4, 8, 12, 16, 20, 24, 32`) with nested radii (`4px` tags/chips, `8px` controls, `12px` panels).
 - **Icons:** Minimal authored inline SVGs (16px, 1.5px stroke) restricted to navigation chevrons, search, close, check, print, calendar export, and info notice.
-- **Motion:** `MOTION 1` (140ms hover/focus/active transitions using `cubic-bezier(0.22, 1, 0.36, 1)`), disabled under `prefers-reduced-motion: reduce`.
+- **Motion:** `MOTION 2` compositor-only (`transform` + `opacity`) transitions using `--ease-enter` (`cubic-bezier(0.16, 1, 0.3, 1)`), `--ease-exit` (`cubic-bezier(0.7, 0, 0.84, 0)`), FLIP sliding segmented indicators, directional calendar month slides, capped list staggers (`<= 6` items), and `@starting-style` native dialog enter/exit. Tiered `prefers-reduced-motion: reduce` removes displacement while keeping short (`<= 150ms`) opacity and color cues.
 - **Assets:** Institutional text wordmark only (`Politeknik Negeri Batam`); no unverified logo graphic or fabricated statistics.

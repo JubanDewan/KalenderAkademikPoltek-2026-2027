@@ -305,6 +305,104 @@ export function pickSpotlight(events, todayIso) {
   return { kind: "finished", primary: events[events.length - 1] || null, extraCount: 0 };
 }
 
+export function getMonthDirection(prevIndex, nextIndex) {
+  if (nextIndex > prevIndex) return 1;
+  if (nextIndex < prevIndex) return -1;
+  return 0;
+}
+
+const EASE_ENTER = "cubic-bezier(0.16, 1, 0.3, 1)";
+const EASE_MOVE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+function prefersReducedMotion() {
+  return Boolean(
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function animateEl(el, keyframes, { duration = 240, easing = EASE_ENTER, delay = 0, reducedFadeFrom = 0 } = {}) {
+  if (!el || typeof el.animate !== "function") return;
+  for (const running of el.getAnimations()) running.cancel();
+
+  if (prefersReducedMotion()) {
+    el.animate([{ opacity: reducedFadeFrom }, { opacity: 1 }], {
+      duration: Math.min(duration, 150),
+      easing: "ease-out"
+    });
+    return;
+  }
+
+  el.animate(keyframes, {
+    duration,
+    easing,
+    delay,
+    fill: delay > 0 ? "backwards" : "none"
+  });
+}
+
+function staggerItems(container, selector, { distance = 8, duration = 220, step = 28, cap = 6 } = {}) {
+  if (!container) return;
+  const items = [...container.querySelectorAll(selector)].slice(0, cap);
+  if (items.length === 0) return;
+
+  if (prefersReducedMotion()) {
+    animateEl(container, [{ opacity: 0.4 }, { opacity: 1 }], { duration: 140, reducedFadeFrom: 0.4 });
+    return;
+  }
+
+  items.forEach((item, index) => {
+    animateEl(
+      item,
+      [
+        { opacity: 0, transform: `translateY(${distance}px)` },
+        { opacity: 1, transform: "translateY(0)" }
+      ],
+      { duration, easing: EASE_ENTER, delay: index * step }
+    );
+  });
+}
+
+function syncSegmentIndicator(groupEl, activeSelector, animate = true) {
+  if (!groupEl) return;
+  const indicator = groupEl.querySelector(".seg-indicator");
+  const activeBtn = groupEl.querySelector(activeSelector);
+  if (!indicator || !activeBtn) return;
+
+  // Batch layout reads before writing styles to prevent layout thrashing.
+  const hadIndicator = groupEl.classList.contains("has-indicator");
+  const prevRect = hadIndicator ? indicator.getBoundingClientRect() : null;
+  const groupRect = groupEl.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  if (btnRect.width === 0) return;
+
+  const targetLeft = btnRect.left - groupRect.left - groupEl.clientLeft;
+  indicator.style.transform = `translateX(${targetLeft}px)`;
+  indicator.style.width = `${btnRect.width}px`;
+  indicator.style.opacity = "1";
+  groupEl.classList.add("has-indicator");
+
+  if (!animate || !prevRect || prevRect.width === 0 || typeof indicator.animate !== "function") return;
+  const dx = prevRect.left - btnRect.left;
+  const sx = prevRect.width / btnRect.width;
+  if (Math.abs(dx) < 0.5 && Math.abs(sx - 1) < 0.01) return;
+
+  for (const running of indicator.getAnimations()) running.cancel();
+  if (prefersReducedMotion()) {
+    indicator.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 140, easing: "ease-out" });
+    return;
+  }
+
+  indicator.animate(
+    [
+      { transform: `translateX(${targetLeft + dx}px) scaleX(${sx})` },
+      { transform: `translateX(${targetLeft}px) scaleX(1)` }
+    ],
+    { duration: 220, easing: EASE_MOVE }
+  );
+}
+
 function createEl(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -360,6 +458,7 @@ function initApp() {
     officialNoteText: document.getElementById("official-note-text"),
     yearStrip: document.getElementById("year-strip"),
     visibleCountLabel: document.getElementById("visible-count-label"),
+    viewTabs: document.querySelector(".view-tabs"),
     tabCalendar: document.getElementById("tab-calendar"),
     tabAgenda: document.getElementById("tab-agenda"),
     semesterFilters: document.getElementById("semester-filters"),
@@ -475,7 +574,9 @@ function initApp() {
     dom.exportIcsBtn.disabled = false;
     dom.printBtn.disabled = false;
 
-    renderAll();
+    renderAll({ reason: "init" });
+    syncSegmentIndicator(dom.viewTabs, '[aria-selected="true"]', false);
+    syncSegmentIndicator(dom.semesterFilters, '[aria-pressed="true"]', false);
     announce(`Kalender Akademik ${data.academicYear} dimuat dengan ${data.events.length} agenda.`);
   }
 
@@ -565,10 +666,11 @@ function initApp() {
       (m) => m.year === startParts.year && m.month === startParts.month
     );
     if (idx !== -1) {
+      const dir = getMonthDirection(state.activeMonthIndex, idx);
       state.activeMonthIndex = idx;
       state.selectedDayIso = ev.start;
       setView("calendar", false);
-      renderAll();
+      renderAll({ reason: "month", direction: dir });
     }
     openEventDialog(ev, document.activeElement);
   }
@@ -649,15 +751,16 @@ function initApp() {
       btn.appendChild(bottom);
 
       btn.addEventListener("click", () => {
+        const dir = getMonthDirection(state.activeMonthIndex, index);
         state.activeMonthIndex = index;
         state.selectedDayIso = formatIso(m.year, m.month, 1);
-        renderAll();
+        renderAll({ reason: "month", direction: dir });
         const freshBtn = dom.yearStrip.querySelector(`[data-month-key="${m.key}"]`);
         if (freshBtn) freshBtn.focus({ preventScroll: true });
         if (state.view === "agenda") {
           const targetGroup = document.getElementById(`agenda-month-${m.key}`);
           if (targetGroup) {
-            targetGroup.scrollIntoView({ behavior: "smooth", block: "start" });
+            targetGroup.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
           }
         }
         announce(`Menampilkan ${m.labelFull}, ${monthEvents.length} agenda.`);
@@ -711,7 +814,7 @@ function initApp() {
         } else {
           state.activeCategories.add(cat.id);
         }
-        renderAll();
+        renderAll({ reason: "filter" });
         const freshBtn = dom.categoryFilters.querySelector(`[data-category-id="${cat.id}"]`);
         if (freshBtn) freshBtn.focus({ preventScroll: true });
         const visible = getFilteredEvents().length;
@@ -745,7 +848,7 @@ function initApp() {
     return btn;
   }
 
-  function renderCalendarView(filteredEvents) {
+  function renderCalendarView(filteredEvents, { reason = "none", direction = 0 } = {}) {
     const activeMonth = state.data.months[state.activeMonthIndex];
     if (!activeMonth) return;
 
@@ -788,14 +891,21 @@ function initApp() {
       dayBtn.appendChild(dotRow);
 
       dayBtn.addEventListener("click", () => {
+        const prevMonthIdx = state.activeMonthIndex;
         state.selectedDayIso = cell.iso;
+        let monthChanged = false;
         if (!cell.isCurrentMonth) {
           const targetIdx = state.data.months.findIndex(
             (m) => m.year === cell.year && m.month === cell.month
           );
-          if (targetIdx !== -1) state.activeMonthIndex = targetIdx;
+          if (targetIdx !== -1 && targetIdx !== prevMonthIdx) {
+            state.activeMonthIndex = targetIdx;
+            monthChanged = true;
+          }
         }
-        renderCalendarView(filteredEvents);
+        const reason = monthChanged ? "month" : "day";
+        const dir = monthChanged ? getMonthDirection(prevMonthIdx, state.activeMonthIndex) : 0;
+        renderCalendarView(filteredEvents, { reason, direction: dir });
         renderYearStrip(filteredEvents);
         const freshDay = dom.calendarGrid.querySelector(`[data-day-iso="${cell.iso}"]`);
         if (freshDay) freshDay.focus({ preventScroll: true });
@@ -821,8 +931,8 @@ function initApp() {
           moreBtn.type = "button";
           moreBtn.addEventListener("click", () => {
             state.selectedDayIso = cell.iso;
-            renderCalendarView(filteredEvents);
-            dom.selectedDayHeading.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            renderCalendarView(filteredEvents, { reason: "day" });
+            dom.selectedDayHeading.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
           });
           eventsWrap.appendChild(moreBtn);
         }
@@ -862,6 +972,45 @@ function initApp() {
       for (const ev of monthEvents) {
         dom.monthEventsList.appendChild(renderEventItemButton(ev));
       }
+    }
+
+    if (reason === "month" && direction !== 0) {
+      animateEl(
+        dom.monthTitle,
+        [
+          { opacity: 0, transform: `translateX(${direction * 12}px)` },
+          { opacity: 1, transform: "translateX(0)" }
+        ],
+        { duration: 240 }
+      );
+      animateEl(
+        dom.calendarGrid,
+        [
+          { opacity: 0.25, transform: `translateX(${direction * 20}px)` },
+          { opacity: 1, transform: "translateX(0)" }
+        ],
+        { duration: 260, reducedFadeFrom: 0.45 }
+      );
+      staggerItems(dom.selectedDayList, ".event-item-btn, .panel-empty", { distance: 8, duration: 220 });
+      staggerItems(dom.monthEventsList, ".event-item-btn, .panel-empty", { distance: 8, duration: 220 });
+    } else if (reason === "day") {
+      animateEl(
+        dom.selectedDayHeading,
+        [
+          { opacity: 0.35, transform: "translateY(4px)" },
+          { opacity: 1, transform: "translateY(0)" }
+        ],
+        { duration: 180, reducedFadeFrom: 0.5 }
+      );
+      staggerItems(dom.selectedDayList, ".event-item-btn, .panel-empty", { distance: 8, duration: 210 });
+    } else if (reason === "filter") {
+      animateEl(
+        dom.calendarGrid,
+        [{ opacity: 0.6 }, { opacity: 1 }],
+        { duration: 180, reducedFadeFrom: 0.6 }
+      );
+      staggerItems(dom.selectedDayList, ".event-item-btn, .panel-empty", { distance: 6, duration: 190 });
+      staggerItems(dom.monthEventsList, ".event-item-btn, .panel-empty", { distance: 6, duration: 190 });
     }
   }
 
@@ -921,6 +1070,7 @@ function initApp() {
   }
 
   function setView(viewName, shouldAnnounce = true) {
+    if (state.view === viewName && shouldAnnounce) return;
     state.view = viewName;
     const isCal = viewName === "calendar";
     dom.tabCalendar.setAttribute("aria-selected", String(isCal));
@@ -928,7 +1078,8 @@ function initApp() {
     dom.tabAgenda.setAttribute("aria-selected", String(!isCal));
     dom.tabAgenda.tabIndex = isCal ? -1 : 0;
 
-    renderAll();
+    syncSegmentIndicator(dom.viewTabs, '[aria-selected="true"]', true);
+    renderAll({ reason: "view" });
     if (shouldAnnounce) {
       announce(isCal ? "Tampilan kalender bulanan aktif." : "Tampilan daftar agenda aktif.");
     }
@@ -944,13 +1095,15 @@ function initApp() {
     for (const btn of dom.semesterFilters.querySelectorAll(".seg-btn")) {
       btn.setAttribute("aria-pressed", String(btn.dataset.semester === "all"));
     }
-    renderAll();
+    syncSegmentIndicator(dom.semesterFilters, '[aria-pressed="true"]', true);
+    renderAll({ reason: "filter" });
     announce(`Semua filter direset. ${state.data.events.length} agenda ditampilkan.`);
   }
 
-  function renderAll() {
+  function renderAll({ reason = "none", direction = 0 } = {}) {
     if (!state.data) return;
     const filtered = getFilteredEvents();
+    const wasEmpty = !dom.emptyState.hidden;
 
     renderSpotlight();
     renderYearStrip(filtered);
@@ -965,6 +1118,16 @@ function initApp() {
       dom.emptyDetail.textContent = state.query.trim()
         ? `Tidak ditemukan agenda untuk "${state.query.trim()}" pada filter yang aktif.`
         : "Tidak ada kategori atau semester yang cocok. Aktifkan kembali filter untuk menampilkan agenda.";
+      if (!wasEmpty) {
+        animateEl(
+          dom.emptyState,
+          [
+            { opacity: 0, transform: "translateY(8px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          { duration: 220 }
+        );
+      }
       return;
     }
 
@@ -974,9 +1137,33 @@ function initApp() {
     dom.panelAgenda.hidden = isCal;
 
     if (isCal) {
-      renderCalendarView(filtered);
+      renderCalendarView(filtered, { reason, direction });
+      if (reason === "view" || wasEmpty) {
+        animateEl(
+          dom.panelCalendar,
+          [
+            { opacity: 0, transform: "translateY(10px)" },
+            { opacity: 1, transform: "translateY(0)" }
+          ],
+          { duration: 260 }
+        );
+      }
     } else {
       renderAgendaView(filtered);
+      if (reason === "view" || reason === "filter" || wasEmpty) {
+        staggerItems(dom.agendaGroups, ".agenda-month-group", { distance: 10, duration: 250, step: 34, cap: 6 });
+      }
+    }
+
+    if (reason === "init") {
+      animateEl(
+        dom.appContent,
+        [
+          { opacity: 0, transform: "translateY(8px)" },
+          { opacity: 1, transform: "translateY(0)" }
+        ],
+        { duration: 280 }
+      );
     }
   }
 
@@ -996,18 +1183,21 @@ function initApp() {
   dom.semesterFilters.addEventListener("click", (e) => {
     const btn = e.target.closest(".seg-btn");
     if (!btn) return;
-    state.semester = btn.dataset.semester || "all";
+    const nextSem = btn.dataset.semester || "all";
+    if (nextSem === state.semester) return;
+    state.semester = nextSem;
     for (const item of dom.semesterFilters.querySelectorAll(".seg-btn")) {
       item.setAttribute("aria-pressed", String(item === btn));
     }
-    renderAll();
+    syncSegmentIndicator(dom.semesterFilters, '[aria-pressed="true"]', true);
+    renderAll({ reason: "filter" });
     announce(`Filter semester diubah ke ${btn.textContent}. ${getFilteredEvents().length} agenda ditampilkan.`);
   });
 
   dom.searchInput.addEventListener("input", () => {
     state.query = dom.searchInput.value;
     dom.clearSearchBtn.hidden = state.query.length === 0;
-    renderAll();
+    renderAll({ reason: "search" });
   });
 
   dom.clearSearchBtn.addEventListener("click", () => {
@@ -1015,7 +1205,7 @@ function initApp() {
     dom.searchInput.value = "";
     dom.clearSearchBtn.hidden = true;
     dom.searchInput.focus();
-    renderAll();
+    renderAll({ reason: "filter" });
     announce("Kata kunci pencarian dihapus.");
   });
 
@@ -1027,7 +1217,7 @@ function initApp() {
       state.activeMonthIndex -= 1;
       const m = state.data.months[state.activeMonthIndex];
       state.selectedDayIso = formatIso(m.year, m.month, 1);
-      renderAll();
+      renderAll({ reason: "month", direction: -1 });
       announce(`Pindah ke ${m.labelFull}.`);
     }
   });
@@ -1037,17 +1227,23 @@ function initApp() {
       state.activeMonthIndex += 1;
       const m = state.data.months[state.activeMonthIndex];
       state.selectedDayIso = formatIso(m.year, m.month, 1);
-      renderAll();
+      renderAll({ reason: "month", direction: 1 });
       announce(`Pindah ke ${m.labelFull}.`);
     }
   });
 
   dom.todayBtn.addEventListener("click", () => {
     const initial = getInitialMonthAndDay(state.data);
+    const dir = getMonthDirection(state.activeMonthIndex, initial.monthIndex);
     state.activeMonthIndex = initial.monthIndex;
     state.selectedDayIso = initial.dayIso;
-    renderAll();
+    renderAll({ reason: dir !== 0 ? "month" : "day", direction: dir });
     announce(`Kembali ke ${formatSingleDayFull(initial.dayIso)}.`);
+  });
+
+  window.addEventListener("resize", () => {
+    syncSegmentIndicator(dom.viewTabs, '[aria-selected="true"]', false);
+    syncSegmentIndicator(dom.semesterFilters, '[aria-pressed="true"]', false);
   });
 
   dom.exportIcsBtn.addEventListener("click", () => {

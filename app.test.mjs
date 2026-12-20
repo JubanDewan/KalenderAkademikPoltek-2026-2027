@@ -10,6 +10,7 @@ import {
   filterEvents,
   formatDateRange,
   getEventStatus,
+  getMonthDirection,
   normalizeCalendarData,
   pickSpotlight
 } from "./app.js";
@@ -81,4 +82,10 @@ test("spotlight and event status compute real relative state", () => {
   assert.equal(spot.primary.id, 19);
   assert.equal(spot.daysUntil, 3);
   assert.equal(getEventStatus(spot.primary, "2026-12-24").kind, "ongoing");
+});
+
+test("getMonthDirection computes directional sign for month transitions", () => {
+  assert.equal(getMonthDirection(4, 5), 1);
+  assert.equal(getMonthDirection(5, 4), -1);
+  assert.equal(getMonthDirection(5, 5), 0);
 });

@@ -85,11 +85,13 @@
       <section class="controls-section" aria-label="Filter dan pencarian agenda">
         <div class="controls-primary">
           <div class="view-tabs" role="tablist" aria-label="Mode tampilan kalender">
+            <span class="seg-indicator" aria-hidden="true"></span>
             <button type="button" role="tab" id="tab-calendar" class="tab-btn" aria-selected="true" aria-controls="panel-calendar" tabindex="0">Kalender</button>
             <button type="button" role="tab" id="tab-agenda" class="tab-btn" aria-selected="false" aria-controls="panel-agenda" tabindex="-1">Daftar agenda</button>
           </div>
 
           <div class="semester-group" role="group" aria-label="Filter semester" id="semester-filters">
+            <span class="seg-indicator" aria-hidden="true"></span>
             <button type="button" class="seg-btn" data-semester="all" aria-pressed="true">Semua semester</button>
             <button type="button" class="seg-btn" data-semester="1" aria-pressed="false">Ganjil</button>
             <button type="button" class="seg-btn" data-semester="2" aria-pressed="false">Genap</button>
