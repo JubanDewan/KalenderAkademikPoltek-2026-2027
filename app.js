@@ -666,9 +666,14 @@ function initApp() {
       dom.yearStrip.appendChild(btn);
     });
 
+    // Scroll only the horizontal month strip so clicking calendar arrows never jumps the page vertically.
     const activePill = dom.yearStrip.querySelector('[aria-current="true"]');
-    if (activePill && typeof activePill.scrollIntoView === "function") {
-      activePill.scrollIntoView({ inline: "nearest", block: "nearest" });
+    if (activePill && dom.yearStrip.scrollWidth > dom.yearStrip.clientWidth) {
+      const stripRect = dom.yearStrip.getBoundingClientRect();
+      const pillRect = activePill.getBoundingClientRect();
+      if (pillRect.left < stripRect.left || pillRect.right > stripRect.right) {
+        dom.yearStrip.scrollLeft += pillRect.left - stripRect.left - (stripRect.width - pillRect.width) / 2;
+      }
     }
   }
 
